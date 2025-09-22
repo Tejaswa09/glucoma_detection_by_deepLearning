@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="overlay"></div>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 500px; border-radius: 15px;">
+        <h2 class="text-center mb-4" style="color: #0072ff; font-weight: 700;">Create an Account</h2>
+        <form action="/register" method="POST">
+            <!-- Username Field -->
+            <div class="mb-3">
+                <label for="username" class="form-label" style="font-weight: 600;">Username</label>
+                <input type="text" class="form-control" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3">
+                <label for="password" class="form-label" style="font-weight: 600;">Password</label>
+                <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100" style="font-size: 1.2rem; font-weight: bold; padding: 12px;">Register</button>
+        </form>
+
+        <!-- Additional Links -->
+        <div class="text-center mt-3">
+            <p>Already have an account? <a href="/login" style="text-decoration: none; color: #0072ff;">Login</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Page Background */
+    body {
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Overlay Effect */
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.2);
+        z-index: -1;
+    }
+
+    /* Card Container */
+    .card {
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Input Fields */
+    .form-control {
+        border-radius: 5px;
+        padding: 12px;
+        border: 2px solid #0072ff;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus {
+        border-color: #00c6ff;
+        box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+    }
+
+    /* Button Styling */
+    .btn-primary {
+        background-color: #0072ff;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: all 0.3s ease-in-out;
+    }
+    .btn-primary:hover {
+        background-color: #00c6ff;
+        transform: translateY(-5px);
+    }
+
+    /* Link Styling */
+    a {
+        color: #0072ff;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    a:hover {
+        color: #00c6ff;
+    }
+</style>
+
+{% endblock %}

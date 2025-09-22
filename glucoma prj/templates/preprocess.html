@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preprocessing Stages</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Body Styling */
+        body {
+            background: linear-gradient(135deg, #e9eef0, #1d89c7);
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+             /* To avoid navbar overlap */
+        }
+
+        /* Container Styling */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        /* Heading Styling */
+        h1 {
+            font-size: 2rem;
+            color: #0072ff;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Image Styling */
+        .preprocessing-image {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+        }
+
+        .col-md-3 {
+            margin-bottom: 20px;
+        }
+
+        /* Form Styling */
+        .form-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background-color: #0072ff;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 12px 20px;
+            width: 100%;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container">
+        <h1>Preprocessing Stages</h1>
+
+        <!-- Upload Form -->
+        <div class="form-container">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Upload Image:</label>
+                    <input type="file" name="file" class="form-control" id="file" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Process Image</button>
+            </form>
+        </div>
+
+        <!-- Preprocessing Results -->
+        {% if preprocessing_stages %}
+        <h3>Stages</h3>
+        <div class="row">
+            <div class="col-md-3">
+                <h5>Original Image</h5>
+                <img src="data:image/jpeg;base64,{{ preprocessing_stages['original'] }}" class="img-fluid preprocessing-image" alt="Original">
+            </div>
+            <div class="col-md-3">
+                <h5>Grayscale</h5>
+                <img src="data:image/jpeg;base64,{{ preprocessing_stages['gray'] }}" class="img-fluid preprocessing-image" alt="Grayscale">
+            </div>
+            <div class="col-md-3">
+                <h5>Resized</h5>
+                <img src="data:image/jpeg;base64,{{ preprocessing_stages['resized'] }}" class="img-fluid preprocessing-image" alt="Resized">
+            </div>
+            <div class="col-md-3">
+                <h5>Normalized</h5>
+                <img src="data:image/jpeg;base64,{{ preprocessing_stages['normalized'] }}" class="img-fluid preprocessing-image" alt="Normalized">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

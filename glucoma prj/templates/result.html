@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Body Background */
+        body {
+            background: linear-gradient(135deg, #66b3ff, #00aaff);
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            height: 100vh;
+        }
+
+        /* Container Styling */
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Heading Styling */
+        h1 {
+            font-size: 2.5rem;
+            color: #0072ff;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Confidence Box */
+        .alert-info {
+            background-color: #f0f8ff;
+            border-color: #d0eaff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Button Styling */
+        .btn {
+            font-size: 1.2rem;
+            padding: 12px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #0072ff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chart Container */
+        .mt-4 {
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+   
+
+    <div class="container mt-5">
+        <h1>Prediction Result</h1>
+        <div class="alert alert-info text-center">
+            <h2>{{ result }}</h2>
+            <p>Confidence: {{ confidence | round(2) }}</p>
+        </div>
+
+        <!-- Hidden Elements to Pass Values to JavaScript -->
+        <input type="hidden" id="confidence" value="{{ confidence | round(2) }}">
+        <input type="hidden" id="inverseConfidence" value="{{ (1 - confidence) | round(2) }}">
+
+        <!-- Graph Container -->
+        <div class="mt-4">
+            <canvas id="confidenceChart"></canvas>
+        </div>
+
+        <script>
+            // Retrieve values from hidden input fields
+            const confidence = parseFloat(document.getElementById('confidence').value) * 100; // Convert to percentage
+            const inverseConfidence = parseFloat(document.getElementById('inverseConfidence').value) * 100; // Convert to percentage
+        
+            // Get the prediction result
+            const result = "{{ result }}";
+        
+            let chartData;
+            if (result === "Glaucoma") {
+                // For Glaucoma, red bar (Glaucoma) increases
+                chartData = [confidence, inverseConfidence];  // Red for Glaucoma, Blue for Normal
+            } else {
+                // For Normal, blue bar (Normal) increases
+                chartData = [inverseConfidence, confidence];  // Blue for Normal, Red for Glaucoma
+            }
+        
+            // Update the result text to display confidence in percentage
+            document.querySelector('.alert-info h2').innerText = result;
+            document.querySelector('.alert-info p').innerText = `Confidence: ${confidence.toFixed(2)}%`;
+        
+            const ctx = document.getElementById('confidenceChart').getContext('2d');
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Glaucoma', 'Normal'],
+                    datasets: [{
+                        label: 'Confidence Score',
+                        data: chartData,
+                        backgroundColor: ['rgba(255, 99, 132, 0.2)', 'rgba(54, 162, 235, 0.2)'], // Red for Glaucoma, Blue for Normal
+                        borderColor: ['rgba(255, 99, 132, 1)', 'rgba(54, 162, 235, 1)'], // Red for Glaucoma, Blue for Normal
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                // Set the y-axis to display percentage values
+                                callback: function(value) {
+                                    return value + '%'; // Display percentage
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+        
+    
+        
+
+        <!-- Button to Upload Another Image -->
+        <div class="text-center mt-4">
+            <a href="/" class="btn btn-primary">Upload Another Image</a>
+        </div>
+    </div>
+</body>
+</html>

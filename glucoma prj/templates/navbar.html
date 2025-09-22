@@ -1,0 +1,81 @@
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(90deg, rgb(35, 199, 202) 0%, rgb(3, 3, 3) 100%);">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('home') }}" style="font-family: 'Roboto', sans-serif; font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; color: white;">
+            Glaucoma Detector
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                        Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('detect') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                        Detect
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('remedy') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                        Remedy
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('preprocess_page') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                        preprocessing
+                    </a>
+                </li>
+                {% if 'user_id' in session %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                            Logout
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('login') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                            Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('register') }}" style="font-size: 1rem; color: white; padding: 8px 18px; text-transform: uppercase; font-weight: 500; transition: all 0.3s ease;">
+                            Register
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Add some custom CSS for the hover effect -->
+<style>
+    .nav-link:hover {
+        color: #fbfafa !important; /* Gold color for hover */
+        transform: scale(1.05); /* Slight zoom effect */
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .navbar-toggler-icon {
+        background-color: white;
+    }
+
+    .navbar-nav {
+        font-family: 'Roboto', sans-serif;
+    }
+
+    /* Decreasing navbar height */
+    .navbar {
+        padding: 0.5rem 1rem; /* Decrease navbar padding */
+    }
+
+    /* Reduce the space between navbar items */
+    .navbar-nav .nav-item {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+</style>
